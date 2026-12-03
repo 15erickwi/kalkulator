@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Sederhana</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Kalkulator Sederhana</h1>
+    <p class="intro">Pilih operasi, masukkan dua angka, lalu tekan Hitung.</p>
+
+    <form action="{{ url_for('calculate_page') }}" method="post">
+      <label for="first">Angka pertama</label>
+      <input id="first" name="first" type="number" step="any" value="{{ first|default('', true) }}" required>
+
+      <label for="operation">Operasi</label>
+      <select id="operation" name="operation" required>
+        <option value="" disabled {% if not operation %}selected{% endif %}>Pilih operasi</option>
+        <option value="tambah" {% if operation == 'tambah' %}selected{% endif %}>Tambah (+)</option>
+        <option value="kurang" {% if operation == 'kurang' %}selected{% endif %}>Kurang (−)</option>
+        <option value="kali" {% if operation == 'kali' %}selected{% endif %}>Kali (×)</option>
+        <option value="bagi" {% if operation == 'bagi' %}selected{% endif %}>Bagi (÷)</option>
+      </select>
+
+      <label for="second">Angka kedua</label>
+      <input id="second" name="second" type="number" step="any" value="{{ second|default('', true) }}" required>
+
+      <button type="submit">Hitung</button>
+    </form>
+
+    {% if result is defined %}
+      <p class="message result" role="status">Hasil: <strong>{{ result }}</strong></p>
+    {% endif %}
+    {% if error %}
+      <p class="message error" role="alert">{{ error }}</p>
+    {% endif %}
+  </main>
+</body>
+</html>
